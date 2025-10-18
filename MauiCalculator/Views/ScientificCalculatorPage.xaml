@@ -1,0 +1,100 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiCalculator.ViewModels"
+             x:Class="MauiCalculator.Views.ScientificCalculatorPage"
+             x:DataType="viewmodels:CalculatorViewModel"
+             Title="Bilimsel"
+             BackgroundColor="#202020">
+
+    <ContentPage.Resources>
+        <Style x:Key="DefaultButton" TargetType="Button">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="BackgroundColor" Value="#323232" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Margin" Value="2" />
+        </Style>
+        <Style x:Key="FunctionButton" TargetType="Button" BasedOn="{StaticResource DefaultButton}">
+            <Setter Property="BackgroundColor" Value="#252525" />
+            <Setter Property="FontSize" Value="18" />
+        </Style>
+        <Style x:Key="EqualsButton" TargetType="Button" BasedOn="{StaticResource DefaultButton}">
+            <Setter Property="BackgroundColor" Value="#4792E6" />
+            <Setter Property="FontSize" Value="24" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid Padding="10" RowSpacing="5" ColumnSpacing="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <HorizontalStackLayout Grid.Row="0" Grid.ColumnSpan="6" Spacing="20">
+            <Picker Title="Trigonometri"
+                    TextColor="White"
+                    TitleColor="Gray"
+                    ItemsSource="{Binding TrigonometryFunctions}"
+                    SelectedItem="{Binding SelectedTrigFunction}" />
+        </HorizontalStackLayout>
+
+        <Label Grid.Row="1" Grid.ColumnSpan="6" Text="{Binding DisplayText}" FontSize="56" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="End" VerticalTextAlignment="End" LineBreakMode="NoWrap" Margin="10"/>
+
+        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="2nd" Style="{StaticResource FunctionButton}"/>
+        <Button Grid.Row="2" Grid.Column="2" Text="π" Style="{StaticResource FunctionButton}" Command="{Binding InsertConstantCommand}" CommandParameter="π"/>
+        <Button Grid.Row="2" Grid.Column="3" Text="e" Style="{StaticResource FunctionButton}" Command="{Binding InsertConstantCommand}" CommandParameter="e"/>
+        <Button Grid.Row="2" Grid.Column="4" Text="C" Style="{StaticResource FunctionButton}" Command="{Binding ClearCommand}"/>
+        <Button Grid.Row="2" Grid.Column="5" Text="⌫" Style="{StaticResource FunctionButton}" Command="{Binding BackspaceCommand}"/>
+
+        <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="x²" Style="{StaticResource FunctionButton}" Command="{Binding PerformScientificOperationCommand}" CommandParameter="x²"/>
+        <Button Grid.Row="3" Grid.Column="2" Text="1/x" Style="{StaticResource FunctionButton}" Command="{Binding CalculateReciprocalCommand}"/>
+        <Button Grid.Row="3" Grid.Column="3" Text="|x|" Style="{StaticResource FunctionButton}" Command="{Binding PerformScientificOperationCommand}" CommandParameter="|x|"/>
+        <Button Grid.Row="3" Grid.Column="4" Text="exp" Style="{StaticResource FunctionButton}" Command="{Binding PerformScientificOperationCommand}" CommandParameter="exp"/>
+        <Button Grid.Row="3" Grid.Column="5" Text="mod" Style="{StaticResource FunctionButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="mod"/>
+
+        <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Text="²√x" Style="{StaticResource FunctionButton}" Command="{Binding PerformScientificOperationCommand}" CommandParameter="sqrt"/>
+        <Button Grid.Row="4" Grid.Column="2" Text="(" Style="{StaticResource FunctionButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="("/>
+        <Button Grid.Row="4" Grid.Column="3" Text=")" Style="{StaticResource FunctionButton}" Command="{Binding AppendCharacterCommand}" CommandParameter=")"/>
+        <Button Grid.Row="4" Grid.Column="4" Text="n!" Style="{StaticResource FunctionButton}" Command="{Binding PerformScientificOperationCommand}" CommandParameter="n!"/>
+        <Button Grid.Row="4" Grid.Column="5" Text="÷" Style="{StaticResource FunctionButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="÷"/>
+
+        <Button Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Text="xʸ" Style="{StaticResource FunctionButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="^"/>
+        <Button Grid.Row="5" Grid.Column="2" Text="7" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="7"/>
+        <Button Grid.Row="5" Grid.Column="3" Text="8" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="8"/>
+        <Button Grid.Row="5" Grid.Column="4" Text="9" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="9"/>
+        <Button Grid.Row="5" Grid.Column="5" Text="×" Style="{StaticResource FunctionButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="×"/>
+
+        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Text="10ˣ" Style="{StaticResource FunctionButton}" Command="{Binding PerformScientificOperationCommand}" CommandParameter="10^x"/>
+        <Button Grid.Row="6" Grid.Column="2" Text="4" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="4"/>
+        <Button Grid.Row="6" Grid.Column="3" Text="5" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="5"/>
+        <Button Grid.Row="6" Grid.Column="4" Text="6" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="6"/>
+        <Button Grid.Row="6" Grid.Column="5" Text="-" Style="{StaticResource FunctionButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="-"/>
+
+        <Button Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Text="log" Style="{StaticResource FunctionButton}" Command="{Binding PerformScientificOperationCommand}" CommandParameter="log"/>
+        <Button Grid.Row="7" Grid.Column="2" Text="1" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="1"/>
+        <Button Grid.Row="7" Grid.Column="3" Text="2" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="2"/>
+        <Button Grid.Row="7" Grid.Column="4" Text="3" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="3"/>
+        <Button Grid.Row="7" Grid.Column="5" Text="+" Style="{StaticResource FunctionButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="+"/>
+
+        <Button Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Text="ln" Style="{StaticResource FunctionButton}" Command="{Binding PerformScientificOperationCommand}" CommandParameter="ln"/>
+        <Button Grid.Row="8" Grid.Column="2" Text="+/-" Style="{StaticResource DefaultButton}" Command="{Binding NegateCommand}"/>
+        <Button Grid.Row="8" Grid.Column="3" Text="0" Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="0"/>
+        <Button Grid.Row="8" Grid.Column="4" Text="," Style="{StaticResource DefaultButton}" Command="{Binding AppendCharacterCommand}" CommandParameter="."/>
+        <Button Grid.Row="8" Grid.Column="5" Text="=" Style="{StaticResource EqualsButton}" Command="{Binding CalculateCommand}"/>
+    </Grid>
+</ContentPage>

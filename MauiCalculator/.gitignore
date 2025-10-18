@@ -1,0 +1,23 @@
+﻿# Visual Studio Code
+.vscode/
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio 2022
+.vs/
+
+# Rider
+.idea/
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET MAUI specific
+/Properties/launchSettings.json
+/Resources/Raw/
+/bin/
+/obj/
